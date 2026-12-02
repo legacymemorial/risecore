@@ -373,6 +373,13 @@
           </button>
 
           <div class="px-3 pt-3 pb-1 text-[10px] font-bold uppercase tracking-widest text-gold-400/70">Corporate Advisory & Setup</div>
+          <button onclick="switchModule('services')" id="nav-services" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:text-gold-300 hover:bg-white/5 transition">
+            <span class="flex items-center gap-3">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+              <span>10 Corporate Services Hub</span>
+            </span>
+            <span id="badge-services" class="text-[10px] px-2 py-0.5 rounded-full bg-gold-500/20 text-gold-300 border border-gold-500/35">0</span>
+          </button>
           <button onclick="switchModule('formation')" id="nav-formation" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:text-gold-300 hover:bg-white/5 transition">
             <span class="flex items-center gap-3">
               <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
@@ -517,6 +524,89 @@
       'Corporate Bank & Tax Ready'
     ];
 
+    const CORE_SERVICES_CATALOG = [
+      {
+        code: '01',
+        name: 'Management Services',
+        subServices: ['Business Management Support', 'Strategic Planning', 'Operational Excellence'],
+        linkedModule: 'formation',
+        defaultFeeUSD: 3500,
+        iconPath: 'M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z'
+      },
+      {
+        code: '02',
+        name: 'Public Relations Consultancy',
+        subServices: ['Media Relations', 'Brand Reputation', 'Strategic Communications'],
+        linkedModule: 'sourcing',
+        defaultFeeUSD: 2500,
+        iconPath: 'M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z'
+      },
+      {
+        code: '03',
+        name: 'Documents Clearing Services',
+        subServices: ['Visa & Immigration Assistance', 'Government Transactions', 'Document Processing'],
+        linkedModule: 'ofw',
+        defaultFeeUSD: 1500,
+        iconPath: 'M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z'
+      },
+      {
+        code: '04',
+        name: 'Businessmen Services',
+        subServices: ['Business Setup Support', 'Investor Services', 'Trade Facilitation'],
+        linkedModule: 'formation',
+        defaultFeeUSD: 4500,
+        iconPath: 'M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z'
+      },
+      {
+        code: '05',
+        name: 'Marketing Management',
+        subServices: ['Digital Marketing', 'Brand Promotion', 'Market Strategy'],
+        linkedModule: 'sourcing',
+        defaultFeeUSD: 2800,
+        iconPath: 'M13 7h8m0 0v8m0-8l-8 8-4-4-6 6'
+      },
+      {
+        code: '06',
+        name: 'Information Technology Consultants',
+        subServices: ['IT Solutions', 'System Support', 'Digital Transformation'],
+        linkedModule: 'clients',
+        defaultFeeUSD: 3200,
+        iconPath: 'M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z'
+      },
+      {
+        code: '07',
+        name: 'Social Media Marketing',
+        subServices: ['Content Strategy', 'Social Media Campaigns', 'Audience Engagement'],
+        linkedModule: 'sourcing',
+        defaultFeeUSD: 1800,
+        iconPath: 'M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9'
+      },
+      {
+        code: '08',
+        name: 'Products and Services e-Trading',
+        subServices: ['Online Trading', 'E-Commerce Solutions', 'Dropshipping Support'],
+        linkedModule: 'clients',
+        defaultFeeUSD: 2400,
+        iconPath: 'M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z'
+      },
+      {
+        code: '09',
+        name: 'General Trading',
+        subServices: ['Import & Export', 'Wholesale Trading', 'Sourcing Solutions'],
+        linkedModule: 'clients',
+        defaultFeeUSD: 5000,
+        iconPath: 'M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4'
+      },
+      {
+        code: '10',
+        name: 'Recruitment Services',
+        subServices: ['Talent Acquisition', 'HR Solutions', 'Manpower Recruitment'],
+        linkedModule: 'ofw',
+        defaultFeeUSD: 3000,
+        iconPath: 'M10 6H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-5m-4 0V5a2 2 0 114 0v1m-4 0a2 2 0 104 0m-5 8a2 2 0 100-4 2 2 0 000 4zm0 0c1.306 0 2.417.835 2.83 2M9 14a3.001 3.001 0 00-2.83 2M15 11h3m-3 4h2'
+      }
+    ];
+
     // Official Deployment-Ready Clean Database (Zero Sample/Dummy Data)
     const CLEAN_PRODUCTION_DB = {
       currency: 'USD',
@@ -527,6 +617,7 @@
       staffing: [],
       ofw: [],
       formation: [],
+      serviceEngagements: [],
       activityLog: []
     };
 
@@ -717,6 +808,8 @@
       document.getElementById('badge-ofw').textContent = db.ofw.length;
       const badgeFormation = document.getElementById('badge-formation');
       if (badgeFormation) badgeFormation.textContent = (db.formation || []).length;
+      const badgeServices = document.getElementById('badge-services');
+      if (badgeServices) badgeServices.textContent = (db.serviceEngagements || []).length;
     }
 
     function toggleMobileSidebar() {
@@ -743,6 +836,7 @@
       sourcing: { title: 'Client Sourcing Online (B2B Growth)', subtitle: 'Global employer lead discovery, pitch templates & one-click client conversion' },
       staffing: { title: 'Internal Staffing & HR Directory', subtitle: 'Recruitment specialists, documentation officers, liaison & KPI tracking' },
       ofw: { title: 'OFW Applicants & Deployment Tracker', subtitle: 'End-to-end overseas worker pipeline from sourcing to DMW/OEC & deployment' },
+      services: { title: '10 Corporate Services & Client Engagements Hub', subtitle: 'Integrated management across all 10 RISE CORE divisions: Management, PR, Clearing, Businessmen, Marketing, IT, Social Media, e-Trading, General Trading & Recruitment' },
       formation: { title: 'Business Assistance & Company Formation Services', subtitle: 'End-to-end corporate incorporation, trade licensing, PRO government services, investor visas & banking setup' }
     };
 
@@ -772,6 +866,7 @@
         case 'sourcing': container.innerHTML = renderSourcingModule(); break;
         case 'staffing': container.innerHTML = renderStaffingModule(); break;
         case 'ofw': container.innerHTML = renderOFWModule(); break;
+        case 'services': container.innerHTML = renderServicesHubModule(); break;
         case 'formation': container.innerHTML = renderFormationModule(); break;
       }
     }
@@ -797,9 +892,11 @@
       const formationList = db.formation || [];
       const completedFormations = formationList.filter(f => f.stage === 'Corporate Bank & Tax Ready').length;
       const formationContractValue = formationList.reduce((s, f) => s + Number(f.packageFeeUSD || 0), 0);
+      const engagementsList = db.serviceEngagements || [];
+      const engagementsValue = engagementsList.reduce((s, e) => s + Number(e.feeUSD || 0), 0);
 
       // Category breakdown for Revenue vs Expense Bar Chart
-      const incomeCategories = ['Placement Fees', 'Company Formation & PRO Fees', 'Visa/Medical Processing Fees', 'Agency Service Fees'];
+      const incomeCategories = ['Recruitment Services', 'Businessmen & Company Formation', 'Documents Clearing & Visa Fees', 'Management & PR Consultancy', 'Marketing & Social Media', 'IT Consultancy', 'e-Trading & General Trading'];
       const expenseCategories = ['Office Overhead', 'Marketing', 'Utilities'];
       const maxVal = Math.max(totalRevenue, totalExpenses, 1);
 
@@ -912,123 +1009,40 @@
           </div>
         </div>
 
-        <!-- Visual Revenue vs Expense Analytics + OFW Pipeline Funnel -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <!-- Financial Breakdown Visual Chart -->
-          <div class="lg:col-span-7 glass-panel rounded-2xl p-6 space-y-5">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <h3 class="font-display font-bold text-base text-gold-300">Financial Performance & Category Breakdown</h3>
-                <p class="text-xs text-slate-400">Live comparison of placement inflows vs. operational expenditures</p>
-              </div>
-              <button onclick="switchModule('accounting')" class="text-xs font-semibold text-gold-300 hover:underline">Open Full Ledger →</button>
+        <!-- 10 Corporate Service Divisions Live Matrix -->
+        <div class="glass-panel rounded-2xl p-5 border border-gold-400/30 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h3 class="font-display font-bold text-base gold-gradient-text">RISE CORE 10 Integrated Corporate Service Divisions</h3>
+              <p class="text-xs text-slate-400">Live operational pipelines across all 10 service verticals (${engagementsList.length} active engagements • ${formatMoney(engagementsValue)} contracted)</p>
             </div>
-
-            <!-- Overall Revenue vs Expense Comparative Bars -->
-            <div class="space-y-3 bg-navy-950/60 p-4 rounded-xl border border-gold-500/15">
-              <div>
-                <div class="flex justify-between text-xs font-semibold mb-1">
-                  <span class="text-emerald-300">Gross Revenue Inflow</span>
-                  <span class="text-white">${formatMoney(totalRevenue)}</span>
-                </div>
-                <div class="w-full h-3.5 bg-navy-900 rounded-full overflow-hidden">
-                  <div class="h-full rounded-full bg-gradient-to-r from-emerald-500 to-teal-300 transition-all duration-500" style="width: ${Math.min(100, (totalRevenue / maxVal) * 100)}%"></div>
-                </div>
-              </div>
-              <div>
-                <div class="flex justify-between text-xs font-semibold mb-1">
-                  <span class="text-rose-300">Total Operating Expenses</span>
-                  <span class="text-white">${formatMoney(totalExpenses)}</span>
-                </div>
-                <div class="w-full h-3.5 bg-navy-900 rounded-full overflow-hidden">
-                  <div class="h-full rounded-full bg-gradient-to-r from-rose-500 to-amber-400 transition-all duration-500" style="width: ${Math.min(100, (totalExpenses / maxVal) * 100)}%"></div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Category Bars -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
-              <div class="space-y-2.5">
-                <div class="text-[11px] font-bold uppercase tracking-wider text-gold-400">Revenue Streams</div>
-                ${incomeCategories.map(cat => {
-                  const catSum = db.accounting.filter(t => t.type === 'Income' && t.category === cat).reduce((s, t) => s + Number(t.amountUSD), 0);
-                  const pct = totalRevenue > 0 ? Math.round((catSum / totalRevenue) * 100) : 0;
-                  return `
-                    <div>
-                      <div class="flex justify-between text-xs mb-1">
-                        <span class="text-slate-300 truncate pr-2">${cat}</span>
-                        <span class="text-gold-300 font-semibold">${formatMoney(catSum)} (${pct}%)</span>
-                      </div>
-                      <div class="w-full h-2 bg-navy-950 rounded-full overflow-hidden">
-                        <div class="h-full bg-gradient-to-r from-gold-600 to-gold-300 rounded-full" style="width: ${pct}%"></div>
-                      </div>
-                    </div>
-                  `;
-                }).join('')}
-              </div>
-              <div class="space-y-2.5">
-                <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Expense Allocation</div>
-                ${expenseCategories.map(cat => {
-                  const catSum = db.accounting.filter(t => t.type === 'Expense' && t.category === cat).reduce((s, t) => s + Number(t.amountUSD), 0);
-                  const pct = totalExpenses > 0 ? Math.round((catSum / totalExpenses) * 100) : 0;
-                  return `
-                    <div>
-                      <div class="flex justify-between text-xs mb-1">
-                        <span class="text-slate-300 truncate pr-2">${cat}</span>
-                        <span class="text-rose-300 font-semibold">${formatMoney(catSum)} (${pct}%)</span>
-                      </div>
-                      <div class="w-full h-2 bg-navy-950 rounded-full overflow-hidden">
-                        <div class="h-full bg-gradient-to-r from-rose-500 to-orange-400 rounded-full" style="width: ${pct}%"></div>
-                      </div>
-                    </div>
-                  `;
-                }).join('')}
-              </div>
+            <div class="flex items-center gap-2">
+              <button onclick="openServiceEngagementModal()" class="gold-btn px-3.5 py-2 rounded-xl text-xs font-bold">+ New Service Order</button>
+              <button onclick="switchModule('services')" class="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-gold-500/30 text-xs font-semibold text-gold-300 transition">View All 10 Divisions →</button>
             </div>
           </div>
-
-          <!-- OFW Stage Distribution & Recent Activity Feed -->
-          <div class="lg:col-span-5 glass-panel rounded-2xl p-6 flex flex-col justify-between space-y-5">
-            <div>
-              <div class="flex items-center justify-between mb-3">
-                <h3 class="font-display font-bold text-base text-gold-300">OFW Deployment Pipeline Stages</h3>
-                <button onclick="switchModule('ofw')" class="text-xs font-semibold text-gold-300 hover:underline">Manage OFWs →</button>
-              </div>
-              <div class="space-y-2">
-                ${OFW_STAGES.map(stage => {
-                  const count = db.ofw.filter(o => o.stage === stage).length;
-                  const pct = db.ofw.length > 0 ? Math.round((count / db.ofw.length) * 100) : 0;
-                  return `
-                    <div class="flex items-center gap-3 text-xs">
-                      <span class="w-32 text-slate-300 truncate">${stage}</span>
-                      <div class="flex-1 h-2 bg-navy-950 rounded-full overflow-hidden">
-                        <div class="h-full bg-gradient-to-r from-sky-400 to-gold-300 rounded-full" style="width: ${pct}%"></div>
-                      </div>
-                      <span class="w-7 text-right font-bold text-gold-300">${count}</span>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+            ${CORE_SERVICES_CATALOG.map(srv => {
+              const activeCnt = engagementsList.filter(e => e.serviceName === srv.name).length;
+              return `
+                <div onclick="openServiceEngagementModal(null, '${srv.name}')" class="cursor-pointer bg-navy-950/75 hover:bg-navy-800/80 border border-gold-500/20 hover:border-gold-400/50 rounded-xl p-3.5 transition flex flex-col justify-between">
+                  <div>
+                    <div class="flex items-center justify-between">
+                      <span class="w-7 h-7 rounded-lg bg-gradient-to-br from-gold-300 to-gold-600 text-navy-950 flex items-center justify-center shadow">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="${srv.iconPath}"/></svg>
+                      </span>
+                      <span class="font-mono text-[10px] font-bold text-gold-400/80">#${srv.code}</span>
                     </div>
-                  `;
-                }).join('')}
-              </div>
-            </div>
-
-            <div class="border-t border-gold-500/20 pt-4">
-              <div class="text-xs font-bold uppercase tracking-wider text-gold-400 mb-2.5">Recent Enterprise Activity</div>
-              <div class="space-y-2 max-h-40 overflow-y-auto pr-1">
-                ${db.activityLog.length === 0 ? `
-                  <div class="text-xs text-slate-400 bg-navy-950/50 p-3 rounded-xl border border-white/5 text-center">
-                    Clean production ledger initialized. Activity logs will appear here as you add live records.
+                    <div class="font-bold text-xs text-white mt-2.5 leading-snug">${srv.name}</div>
+                    <div class="text-[10px] text-slate-400 mt-1 truncate">${srv.subServices.join(' • ')}</div>
                   </div>
-                ` : db.activityLog.slice(0, 5).map(item => `
-                  <div class="flex items-start gap-2.5 text-xs bg-navy-950/50 p-2.5 rounded-xl border border-white/5">
-                    <span class="w-2 h-2 rounded-full bg-gold-400 mt-1.5 shrink-0"></span>
-                    <div class="flex-1 min-w-0">
-                      <p class="text-slate-200 leading-snug">${item.text}</p>
-                      <span class="text-[10px] text-slate-400">${item.time}</span>
-                    </div>
+                  <div class="mt-3 pt-2 border-t border-white/10 flex items-center justify-between text-[11px]">
+                    <span class="text-gold-300 font-semibold">${activeCnt} Active</span>
+                    <span class="text-slate-400">+ Book →</span>
                   </div>
-                `).join('')}
-              </div>
-            </div>
+                </div>
+              `;
+            }).join('')}
           </div>
         </div>
       `;
@@ -1087,6 +1101,13 @@
             </select>
             <select onchange="accFilterCat = this.value; renderCurrentModule();" class="bg-navy-950/90 border border-gold-500/30 rounded-xl px-3 py-2 text-xs text-slate-200 focus:outline-none">
               <option value="All" ${accFilterCat === 'All' ? 'selected' : ''}>All Categories</option>
+              <option value="Recruitment Services" ${accFilterCat === 'Recruitment Services' ? 'selected' : ''}>Recruitment Services</option>
+              <option value="Businessmen & Company Formation" ${accFilterCat === 'Businessmen & Company Formation' ? 'selected' : ''}>Businessmen & Company Formation</option>
+              <option value="Documents Clearing & Visa Fees" ${accFilterCat === 'Documents Clearing & Visa Fees' ? 'selected' : ''}>Documents Clearing & Visa Fees</option>
+              <option value="Management & PR Consultancy" ${accFilterCat === 'Management & PR Consultancy' ? 'selected' : ''}>Management & PR Consultancy</option>
+              <option value="Marketing & Social Media" ${accFilterCat === 'Marketing & Social Media' ? 'selected' : ''}>Marketing & Social Media</option>
+              <option value="IT Consultancy" ${accFilterCat === 'IT Consultancy' ? 'selected' : ''}>IT Consultancy</option>
+              <option value="e-Trading & General Trading" ${accFilterCat === 'e-Trading & General Trading' ? 'selected' : ''}>e-Trading & General Trading</option>
               <option value="Placement Fees" ${accFilterCat === 'Placement Fees' ? 'selected' : ''}>Placement Fees</option>
               <option value="Company Formation & PRO Fees" ${accFilterCat === 'Company Formation & PRO Fees' ? 'selected' : ''}>Company Formation & PRO Fees</option>
               <option value="Visa/Medical Processing Fees" ${accFilterCat === 'Visa/Medical Processing Fees' ? 'selected' : ''}>Visa/Medical Processing Fees</option>
@@ -1155,96 +1176,124 @@
     }
 
     // =========================================================================
-    // 6. MODULE 3: PAYROLL MANAGEMENT
+    // 10A. MODULE 7B: 10 CORPORATE SERVICES & CLIENT ENGAGEMENTS HUB
     // =========================================================================
-    let payrollSearch = '';
+    let selectedServiceDivision = 'All';
+    let serviceSearchQuery = '';
 
-    function calcNetPayUSD(p) {
-      const gross = Number(p.basicUSD) + Number(p.allowancesUSD);
-      const ded = Number(p.sssUSD) + Number(p.philhealthUSD) + Number(p.pagibigUSD) + Number(p.taxUSD);
-      return { gross, ded, net: gross - ded };
-    }
+    function renderServicesHubModule() {
+      const engagements = db.serviceEngagements || [];
+      const filtered = engagements.filter(e => {
+        const matchDiv = selectedServiceDivision === 'All' || e.serviceName === selectedServiceDivision;
+        const q = serviceSearchQuery.toLowerCase();
+        const matchQ = !q || e.clientName.toLowerCase().includes(q) || e.id.toLowerCase().includes(q) || e.serviceName.toLowerCase().includes(q) || e.subService.toLowerCase().includes(q);
+        return matchDiv && matchQ;
+      });
 
-    function renderPayrollModule() {
-      const filtered = db.payroll.filter(p =>
-        !payrollSearch || p.name.toLowerCase().includes(payrollSearch.toLowerCase()) || p.id.toLowerCase().includes(payrollSearch.toLowerCase()) || p.role.toLowerCase().includes(payrollSearch.toLowerCase())
-      );
-
-      const totalNet = db.payroll.reduce((s, p) => s + calcNetPayUSD(p).net, 0);
-      const pendingCount = db.payroll.filter(p => p.status === 'Pending').length;
+      const totalContracted = engagements.reduce((s, e) => s + Number(e.feeUSD || 0), 0);
+      const completedCount = engagements.filter(e => e.status === 'Completed').length;
 
       return `
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div class="glass-panel rounded-2xl p-4">
-            <div class="text-xs text-slate-400 uppercase font-semibold">Total Net Payroll Obligation</div>
-            <div class="text-2xl font-extrabold gold-gradient-text mt-1">${formatMoney(totalNet)}</div>
+        <!-- Top Division Catalog Grid (All 10 Services from Official Portfolio) -->
+        <div class="glass-panel rounded-2xl p-5 border border-gold-400/30 space-y-4">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+            <div>
+              <span class="px-2.5 py-0.5 rounded-full bg-gold-500/15 border border-gold-400/35 text-[10px] font-bold uppercase tracking-widest text-gold-300">Official RISE CORE Service Portfolio</span>
+              <h3 class="font-display font-bold text-lg gold-gradient-text mt-1">10 Specialized Corporate, Trading, Digital & Recruitment Divisions</h3>
+              <p class="text-xs text-slate-300">Select any service division below to filter active client engagements or launch a new service order.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button onclick="selectedServiceDivision = 'All'; renderCurrentModule();" class="px-3.5 py-2 rounded-xl text-xs font-semibold border transition ${selectedServiceDivision === 'All' ? 'bg-gold-500 text-navy-950 border-gold-400' : 'bg-white/5 text-slate-200 border-gold-500/30'}">
+                All 10 Services (${engagements.length})
+              </button>
+              <button onclick="openServiceEngagementModal()" class="gold-btn px-4 py-2 rounded-xl text-xs font-bold">+ Create Service Engagement</button>
+            </div>
           </div>
-          <div class="glass-panel rounded-2xl p-4">
-            <div class="text-xs text-slate-400 uppercase font-semibold">Active Payroll Roster</div>
-            <div class="text-2xl font-extrabold text-white mt-1">${db.payroll.length} Employees</div>
-          </div>
-          <div class="glass-panel rounded-2xl p-4">
-            <div class="text-xs text-slate-400 uppercase font-semibold">Pending Disbursements</div>
-            <div class="text-2xl font-extrabold ${pendingCount > 0 ? 'text-amber-300' : 'text-emerald-300'} mt-1">${pendingCount} Pending</div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
+            ${CORE_SERVICES_CATALOG.map(srv => {
+              const count = engagements.filter(e => e.serviceName === srv.name).length;
+              const isSelected = selectedServiceDivision === srv.name;
+              return `
+                <div class="rounded-2xl p-4 border transition flex flex-col justify-between ${isSelected ? 'bg-navy-800/90 border-gold-300 shadow-lg shadow-gold-500/15' : 'bg-navy-950/80 border-gold-500/20 hover:border-gold-400/45'}">
+                  <div>
+                    <div class="flex items-center justify-between mb-3">
+                      <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-gold-300 via-gold-400 to-gold-600 text-navy-950 flex items-center justify-center shadow-md">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="${srv.iconPath}"/></svg>
+                      </div>
+                      <span class="font-mono text-xs font-bold text-slate-400">${srv.code}</span>
+                    </div>
+                    <h4 class="font-display font-bold text-xs text-white uppercase tracking-wide leading-snug">${srv.name}</h4>
+                    <ul class="mt-2.5 space-y-1 text-[11px] text-slate-300">
+                      ${srv.subServices.map(sub => `<li class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-gold-400 shrink-0"></span><span>${sub}</span></li>`).join('')}
+                    </ul>
+                  </div>
+                  <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between gap-1">
+                    <button onclick="selectedServiceDivision = '${srv.name}'; renderCurrentModule();" class="text-[11px] font-semibold text-gold-300 hover:underline">
+                      ${count} Orders
+                    </button>
+                    <button onclick="openServiceEngagementModal(null, '${srv.name}')" class="px-2.5 py-1 rounded-lg bg-gold-500/15 hover:bg-gold-500/30 border border-gold-500/30 text-[10px] font-bold text-gold-200">
+                      + New Order
+                    </button>
+                  </div>
+                </div>
+              `;
+            }).join('')}
           </div>
         </div>
 
-        <div class="glass-panel rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <input type="text" value="${payrollSearch}" oninput="payrollSearch = this.value; renderCurrentModule();" placeholder="Search Employee ID, Name, or Role..." class="bg-navy-950/90 border border-gold-500/30 rounded-xl px-3.5 py-2 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-gold-400 w-full sm:w-72" />
-          <div class="flex flex-wrap items-center gap-2.5">
-            <button onclick="runBatchPayroll()" class="px-4 py-2 rounded-xl bg-emerald-600/80 hover:bg-emerald-500 text-white border border-emerald-400/40 text-xs font-bold transition shadow-lg">
-              ✓ Run Batch Payroll (Mark All Paid)
-            </button>
-            <button onclick="exportPayrollCSV()" class="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-gold-500/30 text-xs font-semibold text-gold-300 transition">Export CSV</button>
-            <button onclick="openPayrollModal()" class="gold-btn px-4 py-2 rounded-xl text-xs font-bold">+ Add Employee Pay</button>
+        <!-- Engagements Summary & Filter Bar -->
+        <div class="glass-panel rounded-2xl p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-3">
+            <input type="text" value="${serviceSearchQuery}" oninput="serviceSearchQuery = this.value; renderCurrentModule();" placeholder="Search order ID, client name, division, or deliverable..." class="bg-navy-950/90 border border-gold-500/30 rounded-xl px-3.5 py-2 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-gold-400 w-full sm:w-72" />
+            <div class="text-xs text-slate-300">
+              Total Contract Value: <strong class="text-gold-300">${formatMoney(totalContracted)}</strong> • Completed: <strong class="text-emerald-300">${completedCount}</strong>
+            </div>
           </div>
+          <button onclick="exportServicesCSV()" class="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-gold-500/30 text-xs font-semibold text-gold-300 transition self-start lg:self-auto">Export Service Orders CSV</button>
         </div>
 
+        <!-- Service Engagements Table -->
         <div class="glass-panel rounded-2xl overflow-hidden">
           <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse">
               <thead>
                 <tr class="bg-navy-950/80 border-b border-gold-500/20 text-[11px] font-bold uppercase tracking-wider text-gold-300">
-                  <th class="py-3.5 px-4">Emp ID</th>
-                  <th class="py-3.5 px-4">Employee & Role</th>
-                  <th class="py-3.5 px-4 text-right">Basic Pay</th>
-                  <th class="py-3.5 px-4 text-right">Allowances / Comm.</th>
-                  <th class="py-3.5 px-4 text-right">Gov & Tax Ded.</th>
-                  <th class="py-3.5 px-4 text-right">Net Pay</th>
+                  <th class="py-3.5 px-4">Order ID</th>
+                  <th class="py-3.5 px-4">Service Division</th>
+                  <th class="py-3.5 px-4">Specialized Scope</th>
+                  <th class="py-3.5 px-4">Client / Counterparty</th>
+                  <th class="py-3.5 px-4">Assigned Lead</th>
+                  <th class="py-3.5 px-4 text-right">Contract Fee</th>
                   <th class="py-3.5 px-4">Status</th>
                   <th class="py-3.5 px-4 text-right">Actions</th>
                 </tr>
               </thead>
               <tbody class="divide-y divide-white/5 text-xs">
-                ${filtered.length === 0 ? `<tr><td colspan="8" class="py-10 text-center text-slate-400">No payroll records yet. Click <strong class="text-gold-300">+ Add Employee Pay</strong> to enter staff payroll.</td></tr>` :
-                filtered.map(p => {
-                  const { ded, net } = calcNetPayUSD(p);
-                  return `
+                ${filtered.length === 0 ? `<tr><td colspan="8" class="py-10 text-center text-slate-400">No service orders recorded for this filter yet. Click <strong class="text-gold-300">+ Create Service Engagement</strong> or select any of the 10 service cards above.</td></tr>` :
+                  filtered.map(e => `
                     <tr class="hover:bg-white/[0.03] transition">
-                      <td class="py-3.5 px-4 font-mono font-semibold text-gold-300">${p.id}</td>
+                      <td class="py-3.5 px-4 font-mono font-bold text-gold-300 whitespace-nowrap">${e.id}</td>
+                      <td class="py-3.5 px-4 font-semibold text-white">${e.serviceName}</td>
+                      <td class="py-3.5 px-4 text-gold-300/90">${e.subService}</td>
                       <td class="py-3.5 px-4">
-                        <div class="font-semibold text-white">${p.name}</div>
-                        <div class="text-[11px] text-slate-400">${p.role} • ${p.period}</div>
+                        <div class="font-semibold text-slate-100">${e.clientName}</div>
+                        <div class="text-[11px] text-slate-400">${e.notes || 'Standard corporate engagement'}</div>
                       </td>
-                      <td class="py-3.5 px-4 text-right text-slate-200">${formatMoney(p.basicUSD)}</td>
-                      <td class="py-3.5 px-4 text-right text-emerald-300">+${formatMoney(p.allowancesUSD)}</td>
-                      <td class="py-3.5 px-4 text-right text-rose-300" title="SSS: $${p.sssUSD} | PhilHealth: $${p.philhealthUSD} | Pag-IBIG: $${p.pagibigUSD} | Tax: $${p.taxUSD}">
-                        -${formatMoney(ded)}
-                      </td>
-                      <td class="py-3.5 px-4 text-right font-extrabold text-gold-300 text-sm">${formatMoney(net)}</td>
+                      <td class="py-3.5 px-4 text-slate-300">${e.assignedOfficer}</td>
+                      <td class="py-3.5 px-4 text-right font-bold text-emerald-300 whitespace-nowrap">${formatMoney(e.feeUSD)}</td>
                       <td class="py-3.5 px-4">
-                        <button onclick="togglePayrollStatus('${p.id}')" class="px-2.5 py-1 rounded-full text-[11px] font-semibold cursor-pointer ${p.status === 'Paid' ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30' : 'bg-amber-500/15 text-amber-300 border border-amber-500/30'}">
-                          ${p.status}
-                        </button>
+                        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${e.status === 'Completed' ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30' : e.status === 'In Progress' ? 'bg-sky-500/15 text-sky-300 border border-sky-500/30' : 'bg-amber-500/15 text-amber-300 border border-amber-500/30'}">
+                          ${e.status}
+                        </span>
                       </td>
                       <td class="py-3.5 px-4 text-right whitespace-nowrap space-x-1">
-                        <button onclick="printPayslip('${p.id}')" class="px-2.5 py-1 rounded-lg bg-gold-500/15 hover:bg-gold-500/30 text-gold-300 border border-gold-500/30 text-[11px] font-medium">Payslip</button>
-                        <button onclick="openPayrollModal('${p.id}')" class="px-2 py-1 rounded-lg bg-white/5 hover:bg-white/15 text-slate-200 text-[11px]">Edit</button>
-                        <button onclick="deleteRecord('payroll', '${p.id}')" class="px-2 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/30 text-rose-300 text-[11px]">Del</button>
+                        <button onclick="postServiceOrderToAccounting('${e.id}')" title="Post Fee to Accounting Ledger" class="px-2.5 py-1 rounded-lg bg-sky-500/15 hover:bg-sky-500/30 text-sky-300 border border-sky-500/30 text-[11px] font-medium">+ Ledger</button>
+                        <button onclick="openServiceEngagementModal('${e.id}')" class="px-2 py-1 rounded-lg bg-white/5 hover:bg-white/15 text-slate-200 text-[11px]">Edit</button>
+                        <button onclick="deleteRecord('serviceEngagements', '${e.id}')" class="px-2 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/30 text-rose-300 text-[11px]">Del</button>
                       </td>
                     </tr>
-                  `;
-                }).join('')}
+                  `).join('')}
               </tbody>
             </table>
           </div>
@@ -1252,467 +1301,140 @@
       `;
     }
 
-    function runBatchPayroll() {
-      let updated = 0;
-      db.payroll.forEach(p => {
-        if (p.status === 'Pending') {
-          p.status = 'Paid';
-          updated++;
-        }
-      });
-      if (updated > 0) {
-        saveDatabase(`Batch Payroll executed for ${updated} staff members`, 'payroll');
-        renderCurrentModule();
-        showToast(`Disbursed payroll for ${updated} employee(s)!`, 'emerald');
-      } else {
-        showToast('All employees in current cycle are already Paid.', 'gold');
-      }
-    }
+    function openServiceEngagementModal(editId = null, presetServiceName = null) {
+      const list = db.serviceEngagements || [];
+      const item = editId ? list.find(x => x.id === editId) : null;
+      const initialService = item?.serviceName || presetServiceName || CORE_SERVICES_CATALOG[0].name;
+      const matchedCatalog = CORE_SERVICES_CATALOG.find(s => s.name === initialService) || CORE_SERVICES_CATALOG[0];
 
-    function togglePayrollStatus(id) {
-      const emp = db.payroll.find(p => p.id === id);
-      if (emp) {
-        emp.status = emp.status === 'Paid' ? 'Pending' : 'Paid';
-        saveDatabase(`Payroll status for ${emp.name} set to ${emp.status}`, 'payroll');
-        renderCurrentModule();
-      }
-    }
-
-    // =========================================================================
-    // 7. MODULE 4: CLIENT LISTS (CORPORATE PRINCIPALS & EMPLOYERS)
-    // =========================================================================
-    let clientSearch = '';
-    let clientRegionFilter = 'All';
-
-    function renderClientsModule() {
-      const filtered = db.clients.filter(c => {
-        const matchReg = clientRegionFilter === 'All' || c.region === clientRegionFilter;
-        const q = clientSearch.toLowerCase();
-        const matchQ = !q || c.company.toLowerCase().includes(q) || c.country.toLowerCase().includes(q) || c.industry.toLowerCase().includes(q) || c.contact.toLowerCase().includes(q);
-        return matchReg && matchQ;
-      });
-
-      return `
-        <div class="glass-panel rounded-2xl p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-          <div class="flex flex-wrap items-center gap-2.5 flex-1">
-            <input type="text" value="${clientSearch}" oninput="clientSearch = this.value; renderCurrentModule();" placeholder="Search principal company, country, contact..." class="bg-navy-950/90 border border-gold-500/30 rounded-xl px-3.5 py-2 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-gold-400 w-full sm:w-72" />
-            <select onchange="clientRegionFilter = this.value; renderCurrentModule();" class="bg-navy-950/90 border border-gold-500/30 rounded-xl px-3 py-2 text-xs text-slate-200 focus:outline-none">
-              <option value="All" ${clientRegionFilter === 'All' ? 'selected' : ''}>All Global Regions</option>
-              <option value="Middle East" ${clientRegionFilter === 'Middle East' ? 'selected' : ''}>Middle East</option>
-              <option value="Europe" ${clientRegionFilter === 'Europe' ? 'selected' : ''}>Europe</option>
-              <option value="Asia-Pacific" ${clientRegionFilter === 'Asia-Pacific' ? 'selected' : ''}>Asia-Pacific</option>
-              <option value="North America" ${clientRegionFilter === 'North America' ? 'selected' : ''}>North America</option>
-            </select>
-          </div>
-          <div class="flex items-center gap-2.5">
-            <button onclick="exportClientsCSV()" class="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-gold-500/30 text-xs font-semibold text-gold-300 transition">Export CSV</button>
-            <button onclick="openClientModal()" class="gold-btn px-4 py-2 rounded-xl text-xs font-bold">+ Add Corporate Principal</button>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
-          ${filtered.length === 0 ? `
-            <div class="col-span-full glass-panel rounded-2xl p-10 text-center space-y-3">
-              <div class="text-sm font-semibold text-slate-200">No Accredited Corporate Principals Yet</div>
-              <p class="text-xs text-slate-400 max-w-md mx-auto">Add your overseas employer principals directly or convert qualified leads from the Client Sourcing Online pipeline.</p>
-              <button onclick="openClientModal()" class="gold-btn px-4 py-2 rounded-xl text-xs font-bold">+ Add First Corporate Principal</button>
+      openModal(item ? `Edit Service Engagement (${item.id})` : 'New Corporate Service Engagement', `
+        <form onsubmit="saveServiceEngagementForm(event, '${editId || ''}')" class="space-y-4 text-xs">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-slate-300 font-semibold mb-1">Service Division (1–10)</label>
+              <select id="srvDivisionSelect" name="serviceName" onchange="updateSubServiceOptions(this.value)" class="w-full bg-navy-950 border border-gold-500/30 rounded-xl px-3 py-2 text-white">
+                ${CORE_SERVICES_CATALOG.map(s => `<option value="${s.name}" ${initialService === s.name ? 'selected' : ''}>${s.code}. ${s.name}</option>`).join('')}
+              </select>
             </div>
-          ` : filtered.map(c => {
-            const statusBadge = c.status === 'Active'
-              ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'
-              : c.status === 'Pending Accreditation'
-              ? 'bg-amber-500/15 text-amber-300 border-amber-500/30'
-              : 'bg-sky-500/15 text-sky-300 border-sky-500/30';
-            return `
-              <div class="glass-panel glass-card-hover rounded-2xl p-5 flex flex-col justify-between space-y-4">
-                <div>
-                  <div class="flex items-start justify-between gap-2">
-                    <span class="font-mono text-[11px] text-gold-400 font-bold">${c.id} • ${c.region}</span>
-                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${statusBadge}">${c.status}</span>
-                  </div>
-                  <h3 class="font-bold text-base text-white mt-1.5">${c.company}</h3>
-                  <p class="text-xs text-gold-300/90 font-medium">${c.country} • ${c.industry}</p>
+            <div>
+              <label class="block text-slate-300 font-semibold mb-1">Specialized Deliverable</label>
+              <select id="srvSubServiceSelect" name="subService" class="w-full bg-navy-950 border border-gold-500/30 rounded-xl px-3 py-2 text-white">
+                ${matchedCatalog.subServices.map(sub => `<option value="${sub}" ${item?.subService === sub ? 'selected' : ''}>${sub}</option>`).join('')}
+              </select>
+            </div>
+          </div>
 
-                  <div class="mt-4 pt-3 border-t border-white/10 space-y-1.5 text-xs text-slate-300">
-                    <div class="flex justify-between"><span class="text-slate-400">Contact Person:</span><span class="font-medium text-white">${c.contact}</span></div>
-                    <div class="flex justify-between"><span class="text-slate-400">Email:</span><span class="text-sky-300 truncate max-w-[180px]">${c.email}</span></div>
-                    <div class="flex justify-between"><span class="text-slate-400">Phone:</span><span>${c.phone}</span></div>
-                  </div>
-                </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-slate-300 font-semibold mb-1">Client / Corporate Counterparty</label>
+              <input type="text" name="clientName" value="${item?.clientName || ''}" placeholder="e.g. Al Noor Holdings LLC" required class="w-full bg-navy-950 border border-gold-500/30 rounded-xl px-3 py-2 text-white" />
+            </div>
+            <div>
+              <label class="block text-slate-300 font-semibold mb-1">Assigned Specialist / Officer</label>
+              <input type="text" name="assignedOfficer" value="${item?.assignedOfficer || 'Senior Consultant'}" required class="w-full bg-navy-950 border border-gold-500/30 rounded-xl px-3 py-2 text-white" />
+            </div>
+          </div>
 
-                <div class="pt-3 border-t border-gold-500/20 flex items-center justify-between">
-                  <div>
-                    <span class="text-[10px] uppercase tracking-wider text-slate-400 block">Active Job Orders</span>
-                    <span class="text-lg font-extrabold gold-gradient-text">${c.jobOrders} Slots</span>
-                  </div>
-                  <div class="space-x-1.5">
-                    <button onclick="openClientModal('${c.id}')" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/15 text-xs font-medium text-white">Edit</button>
-                    <button onclick="deleteRecord('clients', '${c.id}')" class="px-2.5 py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/30 text-xs text-rose-300">Delete</button>
-                  </div>
-                </div>
-              </div>
-            `;
-          }).join('')}
-        </div>
-      `;
-    }
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-slate-300 font-semibold mb-1">Contract / Service Fee (USD)</label>
+              <input type="number" step="0.01" id="srvFeeInput" name="feeUSD" value="${item?.feeUSD || matchedCatalog.defaultFeeUSD}" required class="w-full bg-navy-950 border border-gold-500/30 rounded-xl px-3 py-2 text-white" />
+            </div>
+            <div>
+              <label class="block text-slate-300 font-semibold mb-1">Execution Status</label>
+              <select name="status" class="w-full bg-navy-950 border border-gold-500/30 rounded-xl px-3 py-2 text-white">
+                <option value="Consultation" ${item?.status === 'Consultation' ? 'selected' : ''}>Consultation</option>
+                <option value="In Progress" ${item?.status === 'In Progress' ? 'selected' : ''}>In Progress</option>
+                <option value="Completed" ${item?.status === 'Completed' ? 'selected' : ''}>Completed</option>
+              </select>
+            </div>
+          </div>
 
-    // =========================================================================
-    // 8. MODULE 5: CLIENT SOURCING ONLINE (B2B LEAD DISCOVERY & PITCH ENGINE)
-    // =========================================================================
-    let sourcingRegion = 'All';
-    let sourcingStatus = 'All';
-
-    function renderSourcingModule() {
-      const filtered = db.sourcing.filter(s => {
-        const mReg = sourcingRegion === 'All' || s.region === sourcingRegion;
-        const mStat = sourcingStatus === 'All' || s.status === sourcingStatus;
-        return mReg && mStat;
-      });
-
-      return `
-        <!-- Top B2B Sourcing Funnel Banner -->
-        <div class="glass-panel rounded-2xl p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 border border-gold-400/30">
           <div>
-            <h3 class="font-display font-bold text-base gold-gradient-text">Global Employer Lead Discovery & Digital Outreach</h3>
-            <p class="text-xs text-slate-300 mt-0.5">Identify international employers, generate customized B2B manpower proposals, and convert signed leads directly into Active Principals.</p>
+            <label class="block text-slate-300 font-semibold mb-1">Scope Notes / SLA Details</label>
+            <input type="text" name="notes" value="${item?.notes || ''}" placeholder="Campaign KPIs, shipment terms, IT deliverables, or document scope..." class="w-full bg-navy-950 border border-gold-500/30 rounded-xl px-3 py-2 text-white" />
           </div>
-          <div class="flex flex-wrap items-center gap-2.5">
-            <select onchange="sourcingRegion = this.value; renderCurrentModule();" class="bg-navy-950/90 border border-gold-500/30 rounded-xl px-3 py-2 text-xs text-slate-200">
-              <option value="All" ${sourcingRegion === 'All' ? 'selected' : ''}>All Regions</option>
-              <option value="Middle East" ${sourcingRegion === 'Middle East' ? 'selected' : ''}>Middle East</option>
-              <option value="Europe" ${sourcingRegion === 'Europe' ? 'selected' : ''}>Europe</option>
-              <option value="North America" ${sourcingRegion === 'North America' ? 'selected' : ''}>North America</option>
-              <option value="Asia-Pacific" ${sourcingRegion === 'Asia-Pacific' ? 'selected' : ''}>Asia-Pacific</option>
-            </select>
-            <select onchange="sourcingStatus = this.value; renderCurrentModule();" class="bg-navy-950/90 border border-gold-500/30 rounded-xl px-3 py-2 text-xs text-slate-200">
-              <option value="All" ${sourcingStatus === 'All' ? 'selected' : ''}>All Pipeline Stages</option>
-              <option value="New Lead" ${sourcingStatus === 'New Lead' ? 'selected' : ''}>New Lead</option>
-              <option value="Pitch Sent" ${sourcingStatus === 'Pitch Sent' ? 'selected' : ''}>Pitch Sent</option>
-              <option value="Discovery Call" ${sourcingStatus === 'Discovery Call' ? 'selected' : ''}>Discovery Call</option>
-              <option value="Proposal Sent" ${sourcingStatus === 'Proposal Sent' ? 'selected' : ''}>Proposal Sent</option>
-              <option value="Signed" ${sourcingStatus === 'Signed' ? 'selected' : ''}>Signed</option>
-            </select>
-            <button onclick="openSourcingModal()" class="gold-btn px-4 py-2 rounded-xl text-xs font-bold">+ Add Online Prospect</button>
+
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl bg-white/5 text-slate-300">Cancel</button>
+            <button type="submit" class="gold-btn px-5 py-2 rounded-xl font-bold">Save Service Engagement</button>
           </div>
-        </div>
-
-        <!-- Leads Grid -->
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-          ${filtered.length === 0 ? `
-            <div class="col-span-full glass-panel rounded-2xl p-10 text-center space-y-3">
-              <div class="text-sm font-semibold text-slate-200">No Online B2B Prospects in Pipeline</div>
-              <p class="text-xs text-slate-400 max-w-md mx-auto">Start sourcing international employers online, generate executive manpower proposals, and convert signed companies into active principals.</p>
-              <button onclick="openSourcingModal()" class="gold-btn px-4 py-2 rounded-xl text-xs font-bold">+ Add First Online Prospect</button>
-            </div>
-          ` : filtered.map(lead => `
-            <div class="glass-panel glass-card-hover rounded-2xl p-5 flex flex-col justify-between space-y-4">
-              <div>
-                <div class="flex items-start justify-between gap-2">
-                  <div>
-                    <div class="flex items-center gap-2">
-                      <span class="font-mono text-[11px] font-bold text-gold-400">${lead.id}</span>
-                      <span class="text-[11px] px-2 py-0.5 rounded bg-white/5 text-slate-300">${lead.sourceChannel}</span>
-                    </div>
-                    <h4 class="font-bold text-base text-white mt-1">${lead.company}</h4>
-                    <p class="text-xs text-slate-300">${lead.country} (${lead.region}) • <span class="text-gold-300">${lead.industry}</span></p>
-                  </div>
-                  <div class="text-right shrink-0">
-                    <div class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-extrabold">
-                      <span>Score: ${lead.score}</span>
-                    </div>
-                    <div class="text-[11px] text-slate-400 mt-1">Est. Demand: <strong class="text-white">${lead.estimatedHeadcount}</strong> pax</div>
-                  </div>
-                </div>
-
-                <div class="mt-3 pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs">
-                  <div>
-                    <span class="text-slate-400">Decision Maker:</span> <strong class="text-white">${lead.contact}</strong>
-                    <span class="text-sky-300 ml-2">${lead.email}</span>
-                  </div>
-                  <select onchange="updateLeadStatus('${lead.id}', this.value)" class="bg-navy-950 border border-gold-500/30 rounded-lg px-2.5 py-1 text-[11px] font-semibold text-gold-300">
-                    ${['New Lead', 'Pitch Sent', 'Discovery Call', 'Proposal Sent', 'Signed'].map(st =>
-                      `<option value="${st}" ${lead.status === st ? 'selected' : ''}>${st}</option>`
-                    ).join('')}
-                  </select>
-                </div>
-              </div>
-
-              <div class="pt-3 border-t border-gold-500/20 flex flex-wrap items-center justify-between gap-2">
-                <button onclick="openOutreachTemplateModal('${lead.id}')" class="px-3 py-1.5 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/35 text-xs font-semibold text-sky-200 transition">
-                  ✉ Generate Outreach Pitch
-                </button>
-                <div class="flex items-center gap-1.5">
-                  <button onclick="convertLeadToClient('${lead.id}')" class="gold-btn px-3 py-1.5 rounded-xl text-xs font-bold">
-                    ✓ Convert to Active Client
-                  </button>
-                  <button onclick="deleteRecord('sourcing', '${lead.id}')" class="px-2.5 py-1.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/30 text-xs text-rose-300">Del</button>
-                </div>
-              </div>
-            </div>
-          `).join('')}
-        </div>
-      `;
-    }
-
-    function updateLeadStatus(id, newStatus) {
-      const lead = db.sourcing.find(l => l.id === id);
-      if (lead) {
-        lead.status = newStatus;
-        saveDatabase(`Lead "${lead.company}" moved to ${newStatus}`, 'sourcing');
-        renderCurrentModule();
-        showToast(`Lead status updated to ${newStatus}`, 'gold');
-      }
-    }
-
-    function convertLeadToClient(id) {
-      const idx = db.sourcing.findIndex(l => l.id === id);
-      if (idx === -1) return;
-      const lead = db.sourcing[idx];
-      const newClientId = 'CLI-' + (200 + db.clients.length + 1);
-      db.clients.unshift({
-        id: newClientId,
-        company: lead.company,
-        region: lead.region,
-        country: lead.country,
-        industry: lead.industry,
-        contact: lead.contact,
-        email: lead.email,
-        phone: '+00 000 000 0000',
-        jobOrders: Number(lead.estimatedHeadcount) || 20,
-        status: 'Active'
-      });
-      db.sourcing.splice(idx, 1);
-      saveDatabase(`Converted online lead "${lead.company}" into Active Client (${newClientId})`, 'sourcing');
-      renderCurrentModule();
-      showToast(`${lead.company} converted to Active Client List!`, 'emerald');
-    }
-
-    function openOutreachTemplateModal(id) {
-      const lead = db.sourcing.find(l => l.id === id);
-      if (!lead) return;
-      const pitchText = `Subject: Strategic Filipino Talent Partnership for ${lead.company} | RISE CORE GLOBAL SOLUTIONS LLC
-
-Dear ${lead.contact},
-
-Greetings from RISE CORE GLOBAL SOLUTIONS LLC ("Rising Together Toward Better Futures").
-
-We have been following ${lead.company}'s continued expansion in ${lead.country}'s ${lead.industry} sector. As a premier international recruitment and workforce solutions agency, we specialize in deploying pre-vetted, trade-tested, and DMW/OEC-compliant Filipino professionals tailored to your operational standards.
-
-For your upcoming requirement of ~${lead.estimatedHeadcount} personnel, we offer:
-• 14-day candidate shortlisting with verified trade test videos & credentials
-• End-to-end medical, embassy visa stamping, and DMW accreditation handling
-• Dedicated account liaison ensuring zero deployment bottlenecks
-
-Are you available for a brief 15-minute discovery call this week to align on your technical job orders?
-
-Warm regards,
-Global Business Development Team
-RISE CORE GLOBAL SOLUTIONS LLC
-"Rising Together Toward Better Futures"`;
-
-      openModal(`B2B Outreach Pitch Generator — ${lead.company}`, `
-        <div class="space-y-4">
-          <div class="text-xs text-slate-300">Customize this executive LinkedIn / Email proposal template and copy it with one click:</div>
-          <textarea id="pitchTextarea" rows="13" class="w-full bg-navy-950 border border-gold-500/35 rounded-xl p-3.5 text-xs text-slate-100 leading-relaxed focus:outline-none focus:border-gold-400">${pitchText}</textarea>
-          <div class="flex items-center justify-end gap-2.5">
-            <button onclick="copyPitchText('${lead.id}')" class="gold-btn px-4 py-2 rounded-xl text-xs font-bold">Copy Pitch & Mark "Pitch Sent"</button>
-          </div>
-        </div>
+        </form>
       `);
     }
 
-    function copyPitchText(leadId) {
-      const ta = document.getElementById('pitchTextarea');
-      ta.select();
-      document.execCommand('copy');
-      const lead = db.sourcing.find(l => l.id === leadId);
-      if (lead && lead.status === 'New Lead') {
-        lead.status = 'Pitch Sent';
-        saveDatabase(`Outreach pitch sent to ${lead.company}`, 'sourcing');
-        renderCurrentModule();
+    function updateSubServiceOptions(serviceName) {
+      const found = CORE_SERVICES_CATALOG.find(s => s.name === serviceName);
+      if (!found) return;
+      const subSelect = document.getElementById('srvSubServiceSelect');
+      const feeInput = document.getElementById('srvFeeInput');
+      if (subSelect) {
+        subSelect.innerHTML = found.subServices.map(sub => `<option value="${sub}">${sub}</option>`).join('');
       }
+      if (feeInput) {
+        feeInput.value = found.defaultFeeUSD;
+      }
+    }
+
+    function saveServiceEngagementForm(e, editId) {
+      e.preventDefault();
+      if (!db.serviceEngagements) db.serviceEngagements = [];
+      const fd = new FormData(e.target);
+      const rec = {
+        id: editId || 'SRV-' + (701 + db.serviceEngagements.length),
+        serviceName: fd.get('serviceName'),
+        subService: fd.get('subService'),
+        clientName: fd.get('clientName'),
+        assignedOfficer: fd.get('assignedOfficer'),
+        feeUSD: Number(fd.get('feeUSD')),
+        status: fd.get('status'),
+        notes: fd.get('notes'),
+        date: new Date().toISOString().slice(0, 10)
+      };
+      if (editId) {
+        const idx = db.serviceEngagements.findIndex(x => x.id === editId);
+        db.serviceEngagements[idx] = rec;
+      } else {
+        db.serviceEngagements.unshift(rec);
+      }
+      saveDatabase(`${editId ? 'Updated' : 'Created'} ${rec.serviceName} order (${rec.id}) for ${rec.clientName}`, 'services');
       closeModal();
-      showToast('Outreach pitch copied to clipboard!', 'emerald');
+      switchModule('services');
+      showToast('Corporate service engagement saved!', 'emerald');
     }
 
-    // =========================================================================
-    // 9. MODULE 6: INTERNAL STAFFING & HR
-    // =========================================================================
-    let staffDeptFilter = 'All';
-
-    function renderStaffingModule() {
-      const filtered = db.staffing.filter(s => staffDeptFilter === 'All' || s.department === staffDeptFilter);
-      const totalPlacements = db.staffing.reduce((s, st) => s + Number(st.placementsClosed || 0), 0);
-
-      return `
-        <div class="glass-panel rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div class="flex flex-wrap items-center gap-2.5">
-            <select onchange="staffDeptFilter = this.value; renderCurrentModule();" class="bg-navy-950/90 border border-gold-500/30 rounded-xl px-3.5 py-2 text-xs text-slate-200">
-              <option value="All" ${staffDeptFilter === 'All' ? 'selected' : ''}>All Departments (${db.staffing.length})</option>
-              <option value="Recruitment" ${staffDeptFilter === 'Recruitment' ? 'selected' : ''}>Recruitment</option>
-              <option value="Documentation" ${staffDeptFilter === 'Documentation' ? 'selected' : ''}>Documentation</option>
-              <option value="Liaison" ${staffDeptFilter === 'Liaison' ? 'selected' : ''}>Liaison</option>
-              <option value="Accounting" ${staffDeptFilter === 'Accounting' ? 'selected' : ''}>Accounting</option>
-              <option value="Compliance" ${staffDeptFilter === 'Compliance' ? 'selected' : ''}>Compliance</option>
-            </select>
-            <span class="text-xs text-gold-300 font-semibold px-3 py-1.5 rounded-xl bg-gold-500/10 border border-gold-500/20">
-              Total Team Placements Closed: ${totalPlacements} OFWs
-            </span>
-          </div>
-          <button onclick="openStaffModal()" class="gold-btn px-4 py-2 rounded-xl text-xs font-bold">+ Add Agency Staff</button>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
-          ${filtered.length === 0 ? `
-            <div class="col-span-full glass-panel rounded-2xl p-10 text-center space-y-3">
-              <div class="text-sm font-semibold text-slate-200">No Internal Agency Staff Registered</div>
-              <p class="text-xs text-slate-400 max-w-md mx-auto">Register your recruitment specialists, DMW documentation officers, and embassy liaison personnel.</p>
-              <button onclick="openStaffModal()" class="gold-btn px-4 py-2 rounded-xl text-xs font-bold">+ Add Agency Staff</button>
-            </div>
-          ` : filtered.map(s => `
-            <div class="glass-panel glass-card-hover rounded-2xl p-5 flex flex-col justify-between space-y-4">
-              <div>
-                <div class="flex items-center justify-between">
-                  <span class="font-mono text-[11px] font-bold text-gold-400">${s.id} • ${s.department}</span>
-                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
-                    ${s.attendance}
-                  </span>
-                </div>
-                <h4 class="font-bold text-base text-white mt-2">${s.name}</h4>
-                <p class="text-xs text-gold-300 font-medium">${s.role}</p>
-                <div class="mt-3 pt-3 border-t border-white/10 space-y-1.5 text-xs text-slate-300">
-                  <div class="flex justify-between"><span class="text-slate-400">Shift Schedule:</span><span>${s.shift}</span></div>
-                  <div class="flex justify-between"><span class="text-slate-400">Corporate Email:</span><span class="text-sky-300 truncate max-w-[175px]">${s.email}</span></div>
-                </div>
-              </div>
-
-              <div class="pt-3 border-t border-gold-500/20 flex items-center justify-between">
-                <div>
-                  <span class="text-[10px] uppercase text-slate-400 block">Placements Closed KPI</span>
-                  <span class="text-base font-extrabold text-emerald-300">${s.placementsClosed} Deployed</span>
-                </div>
-                <div class="space-x-1.5">
-                  <button onclick="openStaffModal('${s.id}')" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/15 text-xs text-white">Edit</button>
-                  <button onclick="deleteRecord('staffing', '${s.id}')" class="px-2.5 py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/30 text-xs text-rose-300">Del</button>
-                </div>
-              </div>
-            </div>
-          `).join('')}
-        </div>
-      `;
-    }
-
-    // =========================================================================
-    // 10. MODULE 7: OFW APPLICANTS & DEPLOYMENT TRACKER
-    // =========================================================================
-    let ofwSearch = '';
-    let ofwStageFilter = 'All';
-
-    function renderOFWModule() {
-      const filtered = db.ofw.filter(o => {
-        const matchStage = ofwStageFilter === 'All' || o.stage === ofwStageFilter;
-        const q = ofwSearch.toLowerCase();
-        const matchQ = !q || o.fullName.toLowerCase().includes(q) || o.id.toLowerCase().includes(q) || o.position.toLowerCase().includes(q) || o.destination.toLowerCase().includes(q) || o.passport.toLowerCase().includes(q);
-        return matchStage && matchQ;
+    function postServiceOrderToAccounting(id) {
+      const order = (db.serviceEngagements || []).find(x => x.id === id);
+      if (!order) return;
+      const mapCategory = (name) => {
+        if (name.includes('Recruitment')) return 'Recruitment Services';
+        if (name.includes('Businessmen')) return 'Businessmen & Company Formation';
+        if (name.includes('Clearing')) return 'Documents Clearing & Visa Fees';
+        if (name.includes('Management') || name.includes('Public Relations')) return 'Management & PR Consultancy';
+        if (name.includes('Marketing') || name.includes('Social Media')) return 'Marketing & Social Media';
+        if (name.includes('Information Technology')) return 'IT Consultancy';
+        if (name.includes('Trading')) return 'e-Trading & General Trading';
+        return 'Agency Service Fees';
+      };
+      const trxId = 'TRX-' + (1001 + db.accounting.length);
+      db.accounting.unshift({
+        id: trxId,
+        date: new Date().toISOString().slice(0, 10),
+        type: 'Income',
+        category: mapCategory(order.serviceName),
+        clientOrVendor: order.clientName,
+        description: `${order.serviceName} — ${order.subService} (${order.id})`,
+        amountUSD: Number(order.feeUSD || 0),
+        status: 'Cleared'
       });
-
-      return `
-        <!-- Stage Quick-Filter Pills -->
-        <div class="flex flex-wrap gap-2">
-          <button onclick="ofwStageFilter = 'All'; renderCurrentModule();" class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition ${ofwStageFilter === 'All' ? 'bg-gold-500 text-navy-950 border-gold-400' : 'glass-panel text-slate-300 border-gold-500/20 hover:border-gold-400/50'}">
-            All Applicants (${db.ofw.length})
-          </button>
-          ${OFW_STAGES.map(st => {
-            const cnt = db.ofw.filter(o => o.stage === st).length;
-            return `
-              <button onclick="ofwStageFilter = '${st}'; renderCurrentModule();" class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition ${ofwStageFilter === st ? 'bg-gold-500 text-navy-950 border-gold-400' : 'glass-panel text-slate-300 border-gold-500/20 hover:border-gold-400/50'}">
-                ${st} (${cnt})
-              </button>
-            `;
-          }).join('')}
-        </div>
-
-        <!-- Toolbar -->
-        <div class="glass-panel rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <input type="text" value="${ofwSearch}" oninput="ofwSearch = this.value; renderCurrentModule();" placeholder="Search OFW Name, ID, Passport #, Position, or Country..." class="bg-navy-950/90 border border-gold-500/30 rounded-xl px-3.5 py-2 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-gold-400 w-full sm:w-80" />
-          <div class="flex items-center gap-2.5">
-            <button onclick="exportOFWCSV()" class="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-gold-500/30 text-xs font-semibold text-gold-300 transition">Export CSV</button>
-            <button onclick="openOFWModal()" class="gold-btn px-4 py-2 rounded-xl text-xs font-bold">+ Register OFW Applicant</button>
-          </div>
-        </div>
-
-        <!-- OFW Master Table -->
-        <div class="glass-panel rounded-2xl overflow-hidden">
-          <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse">
-              <thead>
-                <tr class="bg-navy-950/80 border-b border-gold-500/20 text-[11px] font-bold uppercase tracking-wider text-gold-300">
-                  <th class="py-3.5 px-4">Applicant ID</th>
-                  <th class="py-3.5 px-4">OFW Full Name & Passport</th>
-                  <th class="py-3.5 px-4">Target Position & Employer</th>
-                  <th class="py-3.5 px-4">Destination</th>
-                  <th class="py-3.5 px-4">Medical</th>
-                  <th class="py-3.5 px-4">DMW / Visa Stage</th>
-                  <th class="py-3.5 px-4 text-right">Actions & Advancement</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-white/5 text-xs">
-                ${filtered.length === 0 ? `<tr><td colspan="7" class="py-10 text-center text-slate-400">No OFW applicants registered yet. Click <strong class="text-gold-300">+ Register OFW Applicant</strong> to onboard candidates.</td></tr>` :
-                  filtered.map(o => {
-                    const stageIdx = OFW_STAGES.indexOf(o.stage);
-                    const canAdvance = stageIdx < OFW_STAGES.length - 1;
-                    return `
-                      <tr class="hover:bg-white/[0.03] transition">
-                        <td class="py-3.5 px-4 font-mono font-bold text-gold-300 whitespace-nowrap">${o.id}</td>
-                        <td class="py-3.5 px-4">
-                          <div class="font-bold text-white">${o.fullName}</div>
-                          <div class="text-[11px] font-mono text-slate-400">Passport: ${o.passport}</div>
-                        </td>
-                        <td class="py-3.5 px-4">
-                          <div class="font-semibold text-slate-200">${o.position}</div>
-                          <div class="text-[11px] text-gold-300/80">${o.employer}</div>
-                        </td>
-                        <td class="py-3.5 px-4 font-medium text-sky-300 whitespace-nowrap">${o.destination}</td>
-                        <td class="py-3.5 px-4 whitespace-nowrap">
-                          <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${o.medical === 'Fit to Work' ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30' : 'bg-amber-500/15 text-amber-300 border border-amber-500/30'}">
-                            ${o.medical}
-                          </span>
-                        </td>
-                        <td class="py-3.5 px-4 whitespace-nowrap">
-                          <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold ${o.stage === 'Deployed' ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/40' : 'bg-navy-800 text-gold-300 border border-gold-500/30'}">
-                            ${o.stage}
-                          </span>
-                        </td>
-                        <td class="py-3.5 px-4 text-right whitespace-nowrap space-x-1">
-                          ${canAdvance ? `<button onclick="advanceOFWStage('${o.id}')" title="Advance to ${OFW_STAGES[stageIdx + 1]}" class="px-2.5 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/35 text-emerald-300 border border-emerald-400/35 text-[11px] font-bold">Advance →</button>` : ''}
-                          <button onclick="printOFWProfile('${o.id}')" class="px-2.5 py-1 rounded-lg bg-gold-500/15 hover:bg-gold-500/30 text-gold-300 border border-gold-500/30 text-[11px] font-medium">Profile</button>
-                          <button onclick="openOFWModal('${o.id}')" class="px-2 py-1 rounded-lg bg-white/5 hover:bg-white/15 text-slate-200 text-[11px]">Edit</button>
-                          <button onclick="deleteRecord('ofw', '${o.id}')" class="px-2 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/30 text-rose-300 text-[11px]">Del</button>
-                        </td>
-                      </tr>
-                    `;
-                  }).join('')}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      `;
+      saveDatabase(`Posted ${order.serviceName} fee (${trxId}) to Accounting Ledger`, 'finance');
+      showToast(`Posted ${formatMoney(order.feeUSD)} to Accounting Ledger!`, 'emerald');
     }
 
-    function advanceOFWStage(id) {
-      const app = db.ofw.find(o => o.id === id);
-      if (!app) return;
-      const idx = OFW_STAGES.indexOf(app.stage);
-      if (idx < OFW_STAGES.length - 1) {
-        app.stage = OFW_STAGES[idx + 1];
-        if (app.stage === 'Visa Processing' || app.stage === 'OEC/DMW Approved' || app.stage === 'Deployed') {
-          app.medical = 'Fit to Work';
-        }
-        saveDatabase(`OFW Applicant ${app.fullName} advanced to "${app.stage}"`, 'ofw');
-        renderCurrentModule();
-        showToast(`${app.fullName} moved to ${app.stage}`, 'emerald');
-      }
+    function exportServicesCSV() {
+      const rows = [['Order ID', 'Service Division', 'Deliverable', 'Client', 'Assigned Officer', 'Fee (USD)', 'Status', 'Notes'],
+        ...(db.serviceEngagements || []).map(e => [e.id, e.serviceName, e.subService, e.clientName, e.assignedOfficer, e.feeUSD, e.status, e.notes])];
+      downloadCSV('RiseCore_10_Corporate_Services_Orders.csv', rows);
     }
 
     // =========================================================================
@@ -2138,6 +1860,10 @@ RISE CORE GLOBAL SOLUTIONS LLC
     function openQuickAddMenu() {
       openModal('Quick Enterprise Entry', `
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <button onclick="openServiceEngagementModal()" class="p-4 rounded-xl bg-navy-950/80 hover:bg-gold-500/15 border border-gold-400/40 text-left transition sm:col-span-2">
+            <div class="font-bold text-gold-300 text-sm">+ New Corporate Service Order (All 10 Divisions)</div>
+            <div class="text-xs text-slate-400 mt-1">Management, PR, Clearing, Businessmen, Marketing, IT, Social Media, e-Trading, General Trading & Recruitment</div>
+          </button>
           <button onclick="openOFWModal()" class="p-4 rounded-xl bg-navy-950/80 hover:bg-gold-500/15 border border-gold-500/30 text-left transition">
             <div class="font-bold text-gold-300 text-sm">+ Register OFW Applicant</div>
             <div class="text-xs text-slate-400 mt-1">Add candidate to DMW/OEC deployment pipeline</div>
@@ -2174,7 +1900,7 @@ RISE CORE GLOBAL SOLUTIONS LLC
             <div>
               <label class="block text-slate-300 font-semibold mb-1">Category</label>
               <select name="category" required class="w-full bg-navy-950 border border-gold-500/30 rounded-xl px-3 py-2 text-white">
-                ${['Placement Fees', 'Company Formation & PRO Fees', 'Visa/Medical Processing Fees', 'Agency Service Fees', 'Office Overhead', 'Marketing', 'Utilities'].map(c =>
+                ${['Recruitment Services', 'Businessmen & Company Formation', 'Documents Clearing & Visa Fees', 'Management & PR Consultancy', 'Marketing & Social Media', 'IT Consultancy', 'e-Trading & General Trading', 'Placement Fees', 'Company Formation & PRO Fees', 'Visa/Medical Processing Fees', 'Agency Service Fees', 'Office Overhead', 'Marketing', 'Utilities'].map(c =>
                   `<option value="${c}" ${item?.category === c ? 'selected' : ''}>${c}</option>`
                 ).join('')}
               </select>
